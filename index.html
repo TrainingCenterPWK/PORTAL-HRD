@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Training Center</title>
+  <title>Portal HRD</title>
+  <link rel="icon" type="image/png" href="logo-idm.png" />
   <style>
     * {
       box-sizing: border-box;
@@ -46,16 +47,11 @@
     }
 
     .login-logo {
-      width: 48px;
-      height: 48px;
-      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-      border-radius: 12px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-weight: 700;
-      font-size: 20px;
+      width: 120px;
+      height: auto;
+      max-height: 52px;
+      object-fit: contain;
+      display: inline-block;
       margin-bottom: 10px;
     }
 
@@ -154,17 +150,14 @@
       margin-bottom: 16px;
     }
 
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 16px;
-      color: #fff;
+    .brand-logo {
+      width: 44px;
+      height: 32px;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 3px;
+      object-fit: contain;
+      flex-shrink: 0;
     }
 
     .brand-text h1 {
@@ -382,8 +375,8 @@
   <div class="login-screen" id="loginScreen">
     <div class="login-card">
       <div class="login-header">
-        <div class="login-logo">TC</div>
-        <h2>Portal Training Center</h2>
+        <img class="login-logo" src="logo-idm.png" alt="Logo IDM" />
+        <h2>Portal HRD</h2>
         <p>Silakan login untuk melanjutkan</p>
       </div>
       <form onsubmit="handleLogin(event)">
@@ -407,10 +400,10 @@
 
     <aside class="sidebar" id="sidebar">
       <div class="brand">
-        <div class="brand-icon">TC</div>
+        <img class="brand-logo" src="logo-idm.png" alt="Logo IDM" />
         <div class="brand-text">
-          <h1>Portal Tools</h1>
-          <span>Training Center</span>
+          <h1>Portal HRD</h1>
+          <span>IDM Purwakarta</span>
         </div>
       </div>
 
