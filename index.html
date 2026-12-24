@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Training Center</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* ===== HALAMAN LOGIN ===== */
+    .login-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .login-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 360px;
+      border-radius: 14px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .login-logo {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .login-header h2 {
+      font-size: 19px;
+      color: #0f172a;
+    }
+
+    .login-header p {
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .form-group input:focus {
+      border-color: #2563eb;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 11px;
+      background-color: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.15s;
+    }
+
+    .login-btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    .login-error {
+      color: #dc2626;
+      font-size: 12.5px;
+      text-align: center;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+
+    /* ===== LAYOUT UTAMA PORTAL ===== */
+    .app-container {
+      display: none;
+      height: 100vh;
+      width: 100%;
+    }
+
+    .app-container.show {
+      display: flex;
+    }
+
+    .sidebar {
+      width: 240px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 14px;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px 18px;
+      border-bottom: 1px solid #1e293b;
+      margin-bottom: 16px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+    }
+
+    .brand-text h1 {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .menu-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      padding: 0 10px 8px;
+      font-weight: 600;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      margin-bottom: 6px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+
+    .nav-btn.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .nav-btn .icon {
+      font-size: 16px;
+      width: 20px;
+      text-align: center;
+    }
+
+    .user-box {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid #1e293b;
+    }
+
+    .user-info {
+      font-size: 12px;
+      color: #cbd5e1;
+      padding: 0 8px 10px;
+    }
+
+    .user-info strong {
+      display: block;
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .logout-btn {
+      width: 100%;
+      padding: 8px 12px;
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      color: #f87171;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .logout-btn:hover {
+      background-color: #334155;
+    }
+
+    /* Main Area */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      height: 54px;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      flex-shrink: 0;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 16px;
+      cursor: pointer;
+      color: #334155;
+    }
+
+    .page-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #334155;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .action-btn:hover {
+      background-color: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .frame-container {
+      flex: 1;
+      position: relative;
+      background-color: #f8fafc;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .empty-state {
+      display: none;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: #64748b;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .empty-state.show {
+      display: flex;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.4);
+      z-index: 15;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .overlay.show { display: block; }
+      .menu-toggle { display: inline-flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LAYAR LOGIN -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-logo">TC</div>
+        <h2>Portal Training Center</h2>
+        <p>Silakan login untuk melanjutkan</p>
+      </div>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Masukkan username" required autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Masukkan password" required />
+        </div>
+        <button type="submit" class="login-btn">Masuk</button>
+        <div class="login-error" id="loginError"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PORTAL UTAMA -->
+  <div class="app-container" id="appContainer">
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">TC</div>
+        <div class="brand-text">
+          <h1>Portal Tools</h1>
+          <span>Training Center</span>
+        </div>
+      </div>
+
+      <div class="menu-label">Aplikasi</div>
+      <div id="menuList"></div>
+
+      <div class="user-box">
+        <div class="user-info">
+          <strong id="userName">-</strong>
+          <span id="userRole">-</span>
+        </div>
+        <button class="logout-btn" onclick="logout()">Keluar</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+          <span class="page-title" id="pageTitle">-</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="action-btn" onclick="reloadFrame()">↻ Refresh</button>
+          <a class="action-btn" id="openNewTab" href="#" target="_blank" rel="noopener">↗ Tab Baru</a>
+        </div>
+      </header>
+
+      <div class="frame-container">
+        <iframe id="appFrame" src="" allow="clipboard-write"></iframe>
+        <div class="empty-state" id="emptyState">
+          <div style="font-size: 40px; margin-bottom: 10px;">🛠️</div>
+          <h3>Halaman ACL Belum Terhubung</h3>
+          <p style="font-size: 13px; margin-top: 4px;">Masukkan URL Web App ACL di variabel <code>APPS.acl.url</code> pada file <code>index.html</code>.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // ===== DAFTAR AKUN & HAK AKSES (ROLE) =====
+    // Password disimpan dalam bentuk SHA-256 hash
+    const USERS = {
+      aspwk: {
+        passHash: 'fc0114be24f1b59c4c5dd263e4bcb12c501cab25b76661f922fc42c5e82d374e',
+        name: 'SPV Area',
+        role: 'SPV',
+        allowedApps: ['htms', 'acl']
+      },
+      hrdpwk: {
+        passHash: 'ed3048caaee875363230a9c84bf02afbfa85bcd3c98abf948d48f3b9cfe236c9',
+        name: 'Admin HRD',
+        role: 'Administrator',
+        allowedApps: ['htms', 'surat', 'ultah', 'acl']
+      }
+    };
+
+    // ===== DAFTAR APLIKASI =====
+    const APPS = {
+      htms: {
+        title: 'HTMS',
+        icon: '📋',
+        url: 'https://script.google.com/macros/s/AKfycbyx-enGLtTN59qV2hY3ZUJg9__YwM8yXWZTKSrOKDr_iepB3CY7bQmIzkZOWAChH4TInQ/exec'
+      },
+      surat: {
+        title: 'Surat Pengantar',
+        icon: '📄',
+        url: 'https://script.google.com/macros/s/AKfycbyIYOtjv11TbBUyNSFZT60rDIGcfIFWkuIWUCd8XpxBsKLiCLNQwrssjDv-A3AZUDuI/exec'
+      },
+      ultah: {
+        title: 'Ultah',
+        icon: '🎂',
+        url: 'https://script.google.com/macros/s/AKfycbxmZx_TRtuUtIlAe88uSuJi1VT868VQLldR6v71vv7nS_gcsb7l2ymE6sowugUYbao/exec'
+      },
+      acl: {
+        title: 'ACL',
+        icon: '🔐',
+        url: '' // <-- Nanti tempel URL Web App ACL di sini
+      }
+    };
+
+    async function sha256(text) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf))
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('username').value.trim().toLowerCase();
+      const p = document.getElementById('password').value;
+      const err = document.getElementById('loginError');
+
+      if (!USERS[u]) {
+        err.textContent = 'Username atau password salah!';
+        return;
+      }
+
+      const inputHash = await sha256(p);
+      if (USERS[u].passHash !== inputHash) {
+        err.textContent = 'Username atau password salah!';
+        return;
+      }
+
+      err.textContent = '';
+      localStorage.setItem('tc_portal_user', u);
+      initPortal(u);
+    }
+
+    function initPortal(username) {
+      const user = USERS[username];
+      if (!user) return;
+
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('appContainer').classList.add('show');
+      document.getElementById('userName').textContent = user.name;
+      document.getElementById('userRole').textContent = user.role;
+
+      const menuList = document.getElementById('menuList');
+      menuList.innerHTML = '';
+
+      user.allowedApps.forEach((key, idx) => {
+        const app = APPS[key];
+        if (!app) return;
+
+        const btn = document.createElement('button');
+        btn.className = 'nav-btn' + (idx === 0 ? ' active' : '');
+        btn.innerHTML = `<span class="icon">${app.icon}</span> ${app.title}`;
+        btn.onclick = () => openApp(key, btn);
+        menuList.appendChild(btn);
+      });
+
+      if (user.allowedApps.length > 0) {
+        const firstKey = user.allowedApps[0];
+        const firstBtn = menuList.querySelector('.nav-btn');
+        openApp(firstKey, firstBtn);
+      }
+    }
+
+    function openApp(key, btn) {
+      const app = APPS[key];
+      if (!app) return;
+
+      document.getElementById('pageTitle').textContent = app.title;
+      const frame = document.getElementById('appFrame');
+      const empty = document.getElementById('emptyState');
+      const newTab = document.getElementById('openNewTab');
+
+      if (app.url) {
+        frame.style.display = 'block';
+        empty.classList.remove('show');
+        frame.src = app.url;
+        newTab.href = app.url;
+        newTab.style.display = 'inline-flex';
+      } else {
+        frame.style.display = 'none';
+        frame.src = '';
+        empty.classList.add('show');
+        newTab.style.display = 'none';
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('overlay').classList.remove('show');
+    }
+
+    function reloadFrame() {
+      const frame = document.getElementById('appFrame');
+      if (frame.src) frame.src = frame.src;
+    }
+
+    function logout() {
+      localStorage.removeItem('tc_portal_user');
+      document.getElementById('appFrame').src = '';
+      document.getElementById('username').value = '';
+      document.getElementById('password').value = '';
+      document.getElementById('appContainer').classList.remove('show');
+      document.getElementById('loginScreen').style.display = 'flex';
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('show');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('tc_portal_user');
+      if (saved && USERS[saved]) {
+        initPortal(saved);
+      }
+    });
+  </script>
+</body>
+</html>
