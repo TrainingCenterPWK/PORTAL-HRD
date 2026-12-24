@@ -210,9 +210,12 @@
     }
 
     .nav-btn .icon {
-      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       width: 20px;
-      text-align: center;
+      height: 20px;
+      flex-shrink: 0;
     }
 
     .user-box {
@@ -332,21 +335,6 @@
       display: block;
     }
 
-    .empty-state {
-      display: none;
-      height: 100%;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      color: #64748b;
-      text-align: center;
-      padding: 20px;
-    }
-
-    .empty-state.show {
-      display: flex;
-    }
-
     .overlay {
       display: none;
       position: fixed;
@@ -433,11 +421,6 @@
 
       <div class="frame-container">
         <iframe id="appFrame" src="" allow="clipboard-write"></iframe>
-        <div class="empty-state" id="emptyState">
-          <div style="font-size: 40px; margin-bottom: 10px;">🛠️</div>
-          <h3>Halaman ACL Belum Terhubung</h3>
-          <p style="font-size: 13px; margin-top: 4px;">Masukkan URL Web App ACL di variabel <code>APPS.acl.url</code> pada file <code>index.html</code>.</p>
-        </div>
       </div>
     </main>
   </div>
@@ -460,27 +443,27 @@
       }
     };
 
-    // ===== DAFTAR APLIKASI =====
+    // ===== DAFTAR APLIKASI (IKON SVG SERAGAM WARNA IDM) =====
     const APPS = {
       htms: {
         title: 'HTMS',
-        icon: '📋',
+        icon: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" stroke="#60a5fa"/><rect x="9" y="3" width="6" height="4" rx="1" stroke="#FFD100"/><path d="M9 12h6M9 16h4" stroke="#E31E24"/></svg>`,
         url: 'https://script.google.com/macros/s/AKfycbyx-enGLtTN59qV2hY3ZUJg9__YwM8yXWZTKSrOKDr_iepB3CY7bQmIzkZOWAChH4TInQ/exec'
       },
       surat: {
         title: 'Surat Pengantar',
-        icon: '📄',
+        icon: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="#60a5fa"/><polyline points="14 2 14 8 20 8" stroke="#FFD100"/><line x1="8" y1="13" x2="16" y2="13" stroke="#E31E24"/><line x1="8" y1="17" x2="13" y2="17" stroke="#E31E24"/></svg>`,
         url: 'https://script.google.com/macros/s/AKfycbyIYOtjv11TbBUyNSFZT60rDIGcfIFWkuIWUCd8XpxBsKLiCLNQwrssjDv-A3AZUDuI/exec'
       },
       ultah: {
         title: 'Ultah',
-        icon: '🎂',
+        icon: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" stroke="#60a5fa"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" stroke="#E31E24"/><line x1="2" y1="21" x2="22" y2="21" stroke="#60a5fa"/><path d="M12 7v4" stroke="#FFD100"/><circle cx="12" cy="5" r="1.5" fill="#E31E24" stroke="none"/></svg>`,
         url: 'https://script.google.com/macros/s/AKfycbxmZx_TRtuUtIlAe88uSuJi1VT868VQLldR6v71vv7nS_gcsb7l2ymE6sowugUYbao/exec'
       },
       acl: {
         title: 'ACL',
-        icon: '🔐',
-        url: '' // <-- Nanti tempel URL Web App ACL di sini
+        icon: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#60a5fa"/><path d="M9 12l2 2 4-4" stroke="#FFD100"/></svg>`,
+        url: 'https://script.google.com/macros/s/AKfycbz8FRPdH-9x3Fq3e4a0Fffr6n8bY6QY4Uen3yamR-NtWvcLpaAxAVPm29ZRcrGpHlXL7A/exec'
       }
     };
 
@@ -549,21 +532,10 @@
 
       document.getElementById('pageTitle').textContent = app.title;
       const frame = document.getElementById('appFrame');
-      const empty = document.getElementById('emptyState');
       const newTab = document.getElementById('openNewTab');
 
-      if (app.url) {
-        frame.style.display = 'block';
-        empty.classList.remove('show');
-        frame.src = app.url;
-        newTab.href = app.url;
-        newTab.style.display = 'inline-flex';
-      } else {
-        frame.style.display = 'none';
-        frame.src = '';
-        empty.classList.add('show');
-        newTab.style.display = 'none';
-      }
+      frame.src = app.url;
+      newTab.href = app.url;
 
       document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
       if (btn) btn.classList.add('active');
